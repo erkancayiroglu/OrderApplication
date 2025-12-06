@@ -1,0 +1,38 @@
+﻿@model IEnumerable<AppUser> //Değiştirmiş olduk normalde Identity User model ismi kullanıyorduk
+
+<a class="btn btn-primary" asp-controller="Account" asp-action="Create">Create User</a>
+<table class="table table-bordered table-sm">
+	<thead>
+		<tr>
+			<th>ID</th>
+			<th>Name</th>
+			<th>Email</th>
+			<th style="width:125px"</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var user in Model)
+		{
+
+
+			<tr>
+				<td>@user.Id</td>
+				<td>@user.UserName</td>
+				<td>@user.Email</td>
+				<td>
+					<a asp-controller="User" asp-action="Edit" asp-route-id="@user.Id" class="btn btn-primary btn-sm me-2">Edit</a>
+					<form asp-action="Delete" method="post" onsubmit="return confirm('Emin misiniz?')" style="display:inline-block;">
+						<input type="hidden" name="id" value="@user.Id" />
+						<button type="submit" class="btn btn-danger btn-sm">Delete</button>
+					</form>
+				</td>
+			</tr>
+
+
+
+
+		}
+
+
+	</tbody>
+</table>
